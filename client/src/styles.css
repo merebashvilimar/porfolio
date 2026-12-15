@@ -23,7 +23,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); }
 a { color: var(--text); }
 a:hover { color: var(--accent); }
@@ -33,7 +33,7 @@ button { font: inherit; }
 .page { background: var(--bg); color: var(--text); min-height: 100vh; position: relative; }
 
 /* ---------- Header ---------- */
-.header { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 48px; flex-wrap: wrap; }
+.header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 48px; flex-wrap: wrap; background: rgba(22,20,20,0.55); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid rgba(229,211,213,0.06); }
 .brand { text-decoration: none; display: flex; align-items: center; gap: 12px; color: var(--text-strong); }
 .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px var(--accent); }
 .brand-text { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; }
@@ -56,9 +56,9 @@ button { font: inherit; }
 .mono-num { font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; height: 880px; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #211D1D 0%, #161414 70%); }
+.hero { position: relative; height: min(880px, 100vh); height: min(880px, 100svh); min-height: 560px; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #211D1D 0%, #161414 70%); }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero-copy { position: absolute; left: 0; right: 0; bottom: 104px; z-index: 3; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 24px; }
+.hero-copy { position: absolute; left: 0; right: 0; bottom: 134px; z-index: 3; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 24px; }
 .hero-name { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 3.8vw, 56px); line-height: 0.95; color: var(--heading); letter-spacing: -0.03em; text-align: center; font-stretch: 112%; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; text-shadow: 0 0 36px rgba(22,20,20,0.85), 0 0 80px rgba(22,20,20,0.6); }
 .hero-tagline { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); letter-spacing: 0.01em; text-align: center; }
 .scroll-cue { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; text-decoration: none; color: var(--text); }

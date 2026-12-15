@@ -122,9 +122,9 @@ export default function Portrait({ dotColor = '#F4F1EA', followStrength = 1 }) {
         s.buf = new Uint32Array(s.img.data.buffer);
       }
       const buf = s.buf; buf.fill(0);
-      const cx = W / 2, cy = H * 0.44;
-      const S = Math.min(H * 0.40, W * 0.34);
-      const discY = H - 175 * dpr;
+      const cx = W / 2, cy = H * 0.40;
+      const S = Math.min(H * 0.33, W * 0.28);
+      const discY = H - 205 * dpr;
       if (s.pts) {
         const { xyz, bri, n } = s.pts;
         const cr = Math.cos(s.ry), sr = Math.sin(s.ry), cX = Math.cos(s.rx), sX = Math.sin(s.rx);

@@ -123,7 +123,8 @@ export default function Portrait({ dotColor = '#F4F1EA', followStrength = 1 }) {
       }
       const buf = s.buf; buf.fill(0);
       const cx = W / 2, cy = H * 0.40;
-      const S = Math.min(H * 0.33, W * 0.28);
+      // Narrow screens get a wider share of the width, like the design (W/dpr < 700).
+      const S = Math.min(H * 0.33, W * (W / dpr < 700 ? 0.42 : 0.28));
       const discY = H - 205 * dpr;
       if (s.pts) {
         const { xyz, bri, n } = s.pts;

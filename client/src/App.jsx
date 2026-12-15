@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { ContentContext, ModalContext } from './lib/context.js';
 import { fetchContent } from './lib/api.js';
@@ -8,12 +8,22 @@ import About from './pages/About.jsx';
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
+  const prevPath = useRef(null);
   useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(hash.slice(1));
-      if (el) { el.scrollIntoView(); return; }
+    const samePage = prevPath.current === pathname;
+    prevPath.current = pathname;
+    const el = hash && document.getElementById(hash.slice(1));
+    if (el && samePage) { el.scrollIntoView({ behavior: 'smooth' }); return undefined; }
+    if (el) {
+      // New page: jump instantly (a smooth scroll gets cut short while the page and menu settle),
+      // then aim again once images have taken their space.
+      const go = () => el.scrollIntoView({ behavior: 'instant' });
+      const raf = requestAnimationFrame(go);
+      const t = setTimeout(go, 350);
+      return () => { cancelAnimationFrame(raf); clearTimeout(t); };
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    return undefined;
   }, [pathname, hash]);
   return null;
 }

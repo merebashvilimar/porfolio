@@ -30,7 +30,7 @@ function Mock({ p, index }) {
         <img src={p.image} alt={p.imageAlt} loading="lazy" />
       </div>
       {p.badges.map((b) => (
-        <span key={b.text} className="badge" style={BADGE_POS[b.pos]}>
+        <span key={b.text} className={b.pos[1] === 'l' ? 'badge badge-l' : 'badge badge-r'} style={BADGE_POS[b.pos]}>
           {b.dot && <span className="badge-dot" style={{ background: b.dot, boxShadow: `0 0 10px ${b.dot}` }} />}
           {b.text}
         </span>

@@ -16,6 +16,12 @@ npm run dev        # API on :4100, React on :5173 (proxies /api)
 
 Production: `npm run build && npm start` → http://localhost:4100
 
+## Deploy on Vercel
+
+`vercel.json` is set up: Vercel runs `npm run build`, serves `client/dist`, and `api/content.js`
+runs as a serverless function for `/api/content`. Import the GitHub repo in Vercel and deploy;
+no settings or environment variables are needed.
+
 ## Edit content
 
 All text, projects, jobs and skills live in `server/src/content.js`.

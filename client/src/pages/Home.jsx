@@ -32,7 +32,7 @@ export default function Home() {
             <span className="eyebrow">01 — ALL PROJECTS</span>
             <h2 className="h2">Projects</h2>
           </div>
-          <p className="section-lead">My own developer projects, built end to end with AI coding agents. Each one has a live demo and its code on GitHub.</p>
+          <p className="section-lead">As an AI-native engineer I take the requirements from the business with AI and do everything else myself: design, code, testing and DevOps. Every public site is SEO-optimized. Projects marked IT Business Analyst are where I did the analysis.</p>
         </div>
 
         {c && (

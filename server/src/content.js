@@ -1,5 +1,5 @@
 // Portfolio content, copied 1:1 from the design.
-import { featured } from './projects.js';
+import { featured, homeProjects } from './projects.js';
 const LINK = '#works';
 
 export const content = {
@@ -18,6 +18,7 @@ export const content = {
   ],
 
   featured,
+  homeProjects,
 
   works: [
     { num: '01', org: 'SOFTGEN', role: 'Business Analyst', name: 'Loan Expert — Loan Management System', desc: 'A full loan management system for lenders. I own requirements for taxes and fees, collateral management, vehicle fines synchronization and payment flows.', tags: ['Jira', 'Swagger', 'Oracle SQL', 'UML'], live: LINK, code: LINK },

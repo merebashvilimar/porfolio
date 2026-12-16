@@ -5,6 +5,7 @@ import { fetchContent } from './lib/api.js';
 import ContactModal from './components/ContactModal.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
+import Projects from './pages/Projects.jsx';
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
@@ -46,6 +47,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="*" element={<Home />} />
         </Routes>
         {modal.open && (

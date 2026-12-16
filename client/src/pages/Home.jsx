@@ -2,8 +2,15 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import Portrait from '../components/Portrait.jsx';
 import FeaturedProject from '../components/FeaturedProject.jsx';
-import { ArrowUpRight, Code, Chat, Briefcase, Calendar } from '../components/Icons.jsx';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, ArrowRight, Code, Chat, Briefcase, Calendar } from '../components/Icons.jsx';
 import { useContent, useModal } from '../lib/context.js';
+
+// The projects picked for the home page, in their order; falls back to the first four.
+function homeList(c) {
+  const picked = (c.homeProjects || []).map((n) => c.featured.find((p) => p.name === n)).filter(Boolean);
+  return picked.length ? picked : c.featured.slice(0, 4);
+}
 
 export default function Home() {
   const c = useContent();
@@ -29,7 +36,7 @@ export default function Home() {
       <section id="projects" className="container section projects">
         <div className="section-head">
           <div className="section-title">
-            <span className="eyebrow">01 — ALL PROJECTS</span>
+            <span className="eyebrow">01 — SELECTED PROJECTS</span>
             <h2 className="h2">Projects</h2>
           </div>
           <p className="section-lead">As an AI-native engineer I take the requirements from the business with AI and do everything else myself: design, code, testing and DevOps. Every public site is SEO-optimized. Projects marked IT Business Analyst are where I did the analysis.</p>
@@ -46,7 +53,12 @@ export default function Home() {
               ))}
             </div>
             <div className="featured-list">
-              {c.featured.map((p, i) => <FeaturedProject key={p.name} project={p} index={i} />)}
+              {homeList(c).map((p, i) => <FeaturedProject key={p.name} project={p} index={i} />)}
+            </div>
+            <div className="all-projects">
+              <Link to="/projects" className="cta-btn">
+                See all projects ({c.featured.length}) <ArrowRight />
+              </Link>
             </div>
           </>
         )}

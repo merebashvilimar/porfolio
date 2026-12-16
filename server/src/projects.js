@@ -70,6 +70,29 @@ export const featured = [
     ],
   },
   {
+    name: 'Art Light House',
+    role: AI,
+    subtitle: 'E-commerce · Lighting and furniture store',
+    desc: 'A feature-rich online store for Art Light House, selling modern lighting and furniture design. I worked on both the front end and the back end that keep the e-commerce side running.',
+    points: [
+      'Product listing with categories and product pages',
+      'Shopping cart and wishlist',
+      'Secure payment processing at checkout',
+      'Front-end and back-end parts that support the store day to day',
+      'SEO-optimized pages',
+    ],
+    stack: ['E-commerce', 'Front end', 'Back end', 'Payments', 'SEO'],
+    url: 'https://artlighthouse.ge/',
+    urlLabel: 'artlighthouse.ge',
+    image: '/images/artlighthouse.webp',
+    imageAlt: 'Art Light House online store home page in Georgian',
+    imageBg: '#1A1A1A',
+    badges: [
+      { text: 'Live · artlighthouse.ge', dot: '#5BD18B', pos: 'bl' },
+      { text: 'Cart · Secure payments', pos: 'tr' },
+    ],
+  },
+  {
     name: 'CleanWay B2B Portal',
     role: AI,
     subtitle: 'Internal management system · Front end',
@@ -213,3 +236,6 @@ export const featured = [
     ],
   },
 ];
+
+// The projects shown on the home page, in this order. The rest are on /projects.
+export const homeProjects = ['Digital Settings', 'MEAMA', 'Art Light House', 'HotelsPay'];

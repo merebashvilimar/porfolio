@@ -4,7 +4,7 @@ import { useModal, useContent } from '../lib/context.js';
 import { Close, ArrowRight } from './Icons.jsx';
 
 const LINKS = [
-  { to: '/#projects', label: 'Projects' },
+  { to: '/projects', label: 'Projects', key: 'projects' },
   { to: '/#works', label: 'Works' },
   { to: '/about', label: 'About', key: 'about' },
   { to: '/#contact', label: 'Contact' },
